@@ -1,0 +1,456 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Sustainability | MPK</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Playfair+Display:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#4e6953",
+                    "surface-tint": "#43664b",
+                    "surface": "#fcf9f4",
+                    "tertiary-container": "#573713",
+                    "surface-bright": "#fcf9f4",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#eebd8e",
+                    "secondary-container": "#c9e7cc",
+                    "primary-fixed": "#c5ecc9",
+                    "primary-container": "#23452c",
+                    "on-surface-variant": "#424842",
+                    "tertiary-fixed": "#ffdcbd",
+                    "on-primary-fixed": "#00210c",
+                    "outline": "#727971",
+                    "tertiary": "#3e2201",
+                    "on-primary-fixed-variant": "#2c4e34",
+                    "surface-container": "#f0ede9",
+                    "secondary-fixed": "#cceacf",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#61401b",
+                    "surface-container-high": "#ebe8e3",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#334d38",
+                    "primary": "#0b2e18",
+                    "inverse-on-surface": "#f3f0eb",
+                    "surface-dim": "#dcdad5",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#31302d",
+                    "secondary": "#4a654f",
+                    "outline-variant": "#c2c8bf",
+                    "on-tertiary-fixed": "#2c1600",
+                    "surface-container-low": "#f6f3ee",
+                    "on-tertiary-container": "#cea073",
+                    "background": "#fcf9f4",
+                    "inverse-primary": "#a9d0ae",
+                    "on-error": "#ffffff",
+                    "on-surface": "#1c1c19",
+                    "secondary-fixed-dim": "#b0ceb4",
+                    "surface-container-highest": "#e5e2dd",
+                    "on-secondary-fixed": "#062010",
+                    "surface-variant": "#e5e2dd",
+                    "primary-fixed-dim": "#a9d0ae",
+                    "on-background": "#1c1c19",
+                    "on-primary-container": "#8cb292",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "80px",
+                    "margin-mobile": "24px",
+                    "container-max": "1200px",
+                    "stack-unit": "8px",
+                    "gutter": "32px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "label-caps": ["Inter"],
+                    "headline-md": ["Playfair Display"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "600"}],
+                    "display-lg": ["84px", {"lineHeight": "92px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-nav {
+            backdrop-filter: blur(32px);
+            background: rgba(252, 249, 244, 0.1);
+        }
+        .text-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .floating-label {
+            position: absolute;
+            z-index: 10;
+        }
+    </style>
+
+<style id="mpk-global-overrides">
+:root { --mpk-max: 1200px; }
+.mpk-header{
+  position:fixed;top:0;left:0;width:100%;z-index:9999;
+  background:rgba(252,249,244,.88);backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(11,46,24,.08);
+}
+.mpk-header-inner{
+  max-width:var(--mpk-max);margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
+}
+.mpk-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0b2e18;
+  font-family:"Playfair Display",serif;font-size:28px;font-weight:700;line-height:1}
+.mpk-logo{width:44px;height:44px;object-fit:contain;display:block}
+.mpk-nav{display:flex;align-items:center;justify-content:flex-end;gap:26px}
+.mpk-nav-link{position:relative;text-decoration:none;color:#424842;font:600 12px/1.2 Inter,Arial,sans-serif;
+  letter-spacing:.055em;white-space:nowrap;padding:10px 0;transition:.25s ease}
+.mpk-nav-link:hover,.mpk-nav-link.mpk-active{color:#0b2e18}
+.mpk-nav-link.mpk-active:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:#0b2e18;border-radius:2px}
+.mpk-menu{display:none;background:transparent;border:0;color:#0b2e18;cursor:pointer}
+body{padding-top:72px}
+body > main, body > section, body > header:not(.mpk-header), body > footer {max-width:100%}
+.max-w-container-max{max-width:1200px !important}
+@media (max-width:1024px){
+  .mpk-header-inner{padding:12px 20px}
+  .mpk-menu{display:block}
+  .mpk-nav{display:none;position:absolute;top:100%;left:16px;right:16px;flex-direction:column;align-items:stretch;
+    gap:2px;padding:14px 20px;background:#fcf9f4;border:1px solid rgba(11,46,24,.1);box-shadow:0 18px 45px rgba(0,0,0,.08)}
+  .mpk-nav.mpk-open{display:flex}
+  .mpk-nav-link{padding:13px 4px}
+}
+</style>
+
+</head>
+<body class="bg-background text-on-surface font-body-md">
+
+<header class="mpk-header">
+  <div class="mpk-header-inner">
+    <a class="mpk-brand" href="home.html" aria-label="MPK Home">
+      <img src="logo.png" alt="MPK logo" class="mpk-logo">
+      <span>MPK</span>
+    </a>
+    <nav class="mpk-nav" aria-label="Main navigation">
+      <a class="mpk-nav-link" href="home.html">Home</a><a class="mpk-nav-link" href="about.html">About Us</a><a class="mpk-nav-link" href="manufacturing.html">Manufacturing</a><a class="mpk-nav-link mpk-active" href="sustainability.html">Sustainability</a><a class="mpk-nav-link" href="industory.html">Industries We Serve</a><a class="mpk-nav-link" href="contact.html">Contact</a>
+    </nav>
+    <button class="mpk-menu" type="button" aria-label="Toggle menu" onclick="document.querySelector('.mpk-nav').classList.toggle('mpk-open')">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+</header>
+
+<!-- Hero Section: Immersive Plantation -->
+<section class="relative min-h-screen flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center scale-105 transform hover:scale-100 transition-transform duration-[10s]" data-alt="A cinematic, high-resolution photograph of a lush, sun-drenched banana plantation in Southern India. Dense layers of vibrant green banana leaves overlap, catching golden morning light that filters through the tropical canopy. The atmosphere is peaceful and humid, with a soft mist rising from the earth. The aesthetic is luxurious and organic, focusing on the raw beauty of natural fibers and sustainable agriculture." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCezNgnW24aY-R5MvRLdSRGQoaL3cpfxaWNRV08e_2teJVyAQ-n85204ogRuAbrnrLLqMCvka-vitEN86O-SGNUbzfy2ULnPqhnaRb17XVL5L8waa-L-QJP9Nn2ldnBBtSNBugpsHYMiPdLGN14Pg6fJheDbk4OYHU60gJsMoG6_xT0vkYZqwNQgQmxbMNnBuaE5c2uIazxvuMXK8vEDyr39ffwnU3x7NSBSUWry-FvCsx3PGezDZrvhxOSr4OWc3VPi-6S4HsBB8PW')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background/60 to-transparent"></div>
+</div>
+<div class="relative z-10 px-margin-desktop max-w-container-max mx-auto w-full">
+<span class="font-label-caps text-label-caps text-primary tracking-[0.2em] mb-6 block reveal-up">THE SOURCE OF REGENERATION</span>
+<h1 class="font-display-lg text-display-lg max-w-3xl text-primary mb-8 reveal-up">Nature’s circular <br> masterpiece.</h1>
+<p class="font-body-lg text-body-lg max-w-xl text-on-surface-variant mb-12 reveal-up">We harness the untapped potential of banana stem fibers—agricultural byproducts traditionally left to waste—to create the world’s most sophisticated reusable alternatives.</p>
+<div class="flex items-center gap-8 reveal-up">
+<div class="flex flex-col">
+<span class="font-display-lg text-headline-lg text-primary">100%</span>
+<span class="font-label-caps text-[10px] tracking-widest text-outline">UPCYCLED ORIGIN</span>
+</div>
+<div class="w-[1px] h-12 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="font-display-lg text-headline-lg text-primary">0%</span>
+<span class="font-label-caps text-[10px] tracking-widest text-outline">CHEMICAL ADDITIVES</span>
+</div>
+</div>
+</div>
+<div class="absolute right-margin-desktop bottom-margin-desktop hidden lg:block text-vertical font-label-caps text-label-caps text-primary/40 tracking-widest animate-pulse">
+            SCROLL TO DISCOVER THE CYCLE
+        </div>
+</section>
+<!-- Circular Economy Flow Diagram (Bento Style) -->
+<section class="py-[160px] px-margin-desktop max-w-container-max mx-auto bg-surface-container-low">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-end mb-20">
+<div class="md:col-span-7">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">A closed loop that never ends.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">Unlike the linear "take-make-waste" model, our manufacturing process mimics the ecosystem of the plantation itself.</p>
+</div>
+<div class="md:col-span-5 text-right">
+<span class="font-label-caps text-label-caps bg-secondary-container text-on-secondary-container px-6 py-3 rounded-full">CIRCULARITY 2.0</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter h-auto md:h-[600px]">
+<!-- Step 1 -->
+<div class="bg-white p-10 rounded-lg shadow-sm border border-outline-variant/10 flex flex-col justify-between group hover:-translate-y-2 transition-all duration-500">
+<div>
+<span class="font-display-lg text-headline-lg text-primary-container/20">01</span>
+<h3 class="font-headline-md text-headline-md mt-4 text-primary">Harvesting Waste</h3>
+<p class="mt-4 text-on-surface-variant">Collecting pseudostems post-harvest that would otherwise rot and release methane.</p>
+</div>
+<div class="mt-8 overflow-hidden rounded-lg h-32">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Close up detail of organic banana fiber being extracted from a raw stem. The fibers are long, off-white, and have a rich tactile texture. Natural sunlight catches the delicate threads, highlighting the craftsmanship. Soft earth tones and a luxury minimalist studio setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq3_dlAgA6SWzjvnez0dS1QEUrn1boWgdUTt5kJyM3nZiHe_LsAAPRCEhkXJKes8tntOBCPTS9h5_y6sqOOW5BD0d-QapcFe3rAw7o1IffaxbgDdA7dYjvOvbjEG-j9fU5R84JzAati1b0YqbCKC8jMY8hI81JuL5ZL9cuTof5Q-ZlwPAr7bEtOSJgEcTMIrw1WohgM7UUt6ttIufUINAD0y3KPwyvv70rdWwet97tsjoy6lX4Bw_Hr36sIc4RDJm4o7XBHbyKbovi">
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-primary p-10 rounded-lg shadow-sm flex flex-col justify-between md:translate-y-12">
+<div>
+<span class="font-display-lg text-headline-lg text-on-primary/20">02</span>
+<h3 class="font-headline-md text-headline-md mt-4 text-on-primary">Eco-Pulse Pulping</h3>
+<p class="mt-4 text-on-primary/70">Mechanical extraction using 90% less water than traditional paper production.</p>
+</div>
+<div class="h-1 bg-on-primary/20 w-full mt-8 relative">
+<div class="absolute left-0 top-0 h-full bg-on-primary w-1/3 animate-ping"></div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-white p-10 rounded-lg shadow-sm border border-outline-variant/10 flex flex-col justify-between group hover:-translate-y-2 transition-all duration-500">
+<div>
+<span class="font-display-lg text-headline-lg text-primary-container/20">03</span>
+<h3 class="font-headline-md text-headline-md mt-4 text-primary">Regenerative Craft</h3>
+<p class="mt-4 text-on-surface-variant">Precision molding into durable, premium food service and packaging products.</p>
+</div>
+<div class="flex justify-end">
+<span class="material-symbols-outlined text-surface-tint text-6xl opacity-20">autofps_select</span>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="bg-secondary-container p-10 rounded-lg shadow-sm flex flex-col justify-between md:translate-y-12">
+<div>
+<span class="font-display-lg text-headline-lg text-on-secondary-container/20">04</span>
+<h3 class="font-headline-md text-headline-md mt-4 text-on-secondary-container">Soil Return</h3>
+<p class="mt-4 text-on-secondary-container/80">Completely home-compostable, returning nutrients to the very farms we source from.</p>
+</div>
+<div class="w-full h-32 relative flex items-center justify-center">
+<div class="w-16 h-16 rounded-full border-4 border-on-secondary-container border-dashed animate-spin"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Lifecycle Comparison: Fiber vs Plastic -->
+<section class="py-[160px] px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+<div class="flex flex-col md:flex-row gap-20 items-center">
+<div class="w-full md:w-1/2 relative">
+<div class="absolute -top-10 -left-10 w-64 h-64 bg-secondary-container/20 rounded-full blur-3xl z-0"></div>
+<div class="relative z-10 rounded-xl overflow-hidden shadow-xl aspect-square">
+<img class="w-full h-full object-cover" data-alt="A split composition image. On the left, a single-use plastic container sits in a sterile, dark, artificial environment. On the right, a MPK banana-fiber tray is beautifully arranged with fresh, organic produce in a bright, natural kitchen setting with soft Sage Green accents and warm wooden surfaces. The contrast highlights the soul and warmth of natural materials." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMi5sXKIG7Yd9VMPSitAcmNQcjR7aTh4jUmyy84meFRrau3lbgHdfx1-q4avLPgC_p6Mpp614LltT6oGDYrlnVmU-Uffd0ebQXzo8uMP1uLpQLxXh63LeGL9lrB_fD6kk5l147QdEq1LnXwky1ttFVz8YwhE0o9AQIWOcXJbIPo_pXt1E-U-v0LuNt9QKNP7Addy5JgjHflz0b8ycT2AIZCj7bokkv9GcQNO-HGgn_xIrPHfzJAFG7-YeQksomm4hij8IV0AQDaxIM">
+</div>
+</div>
+<div class="w-full md:w-1/2">
+<span class="font-label-caps text-label-caps text-surface-tint mb-4 block">THE TRUE COST</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-10">400 years vs. 90 days.</h2>
+<div class="space-y-8">
+<div class="group">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-caps text-label-caps text-primary">BANANA FIBER LIFECYCLE</span>
+<span class="font-body-md text-primary font-bold">90 Days</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-surface-tint w-0 group-hover:w-[15%] transition-all duration-1000"></div>
+</div>
+<p class="text-[12px] mt-2 text-on-surface-variant">Fully decomposes in home compost settings without microplastic residues.</p>
+</div>
+<div class="group">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-caps text-label-caps text-outline">PET PLASTIC LIFECYCLE</span>
+<span class="font-body-md text-outline">450+ Years</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-outline w-full opacity-30 group-hover:opacity-100 transition-all duration-1000"></div>
+</div>
+<p class="text-[12px] mt-2 text-on-surface-variant">Breaks down into microplastics that infiltrate water systems and soil health.</p>
+</div>
+</div>
+<div class="mt-16 p-8 bg-surface-container rounded-lg border-l-4 border-primary">
+<p class="font-body-lg italic text-primary">"Our goal isn't just to replace a product, but to re-educate the market on the luxury of transience."</p>
+<p class="mt-4 font-label-caps text-label-caps text-outline">— DR. ARJUN K., CHIEF SUSTAINABILITY OFFICER</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Carbon Reduction Impact (Magazine Layout) -->
+<section class="bg-primary text-on-primary py-[200px] relative overflow-hidden">
+<!-- Floating numbers and shapes for impact -->
+<div class="absolute top-20 right-10 opacity-10 font-display-lg text-[20vw] leading-none pointer-events-none">-78%</div>
+<div class="px-margin-desktop max-w-container-max mx-auto relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-start gap-12">
+<div class="max-w-xl">
+<h2 class="font-display-lg text-headline-lg mb-8">Measurable change for a delicate planet.</h2>
+<p class="font-body-lg text-on-primary/80 mb-12">By pivoting to banana-waste manufacturing, we’ve successfully offset significant industrial footprints across the supply chain.</p>
+<div class="grid grid-cols-2 gap-12">
+<div>
+<span class="font-display-lg text-display-lg block mb-2">12k</span>
+<span class="font-label-caps text-label-caps tracking-widest text-on-primary/50">TONS OF CO2 OFFSET ANNUALLY</span>
+</div>
+<div>
+<span class="font-display-lg text-display-lg block mb-2">8.4m</span>
+<span class="font-label-caps text-label-caps tracking-widest text-on-primary/50">LITERS OF WATER SAVED</span>
+</div>
+</div>
+</div>
+<div class="w-full md:w-[400px] bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-xl">
+<span class="material-symbols-outlined text-4xl mb-6">eco</span>
+<h4 class="font-headline-md text-headline-md mb-4">ESG Compliance</h4>
+<p class="text-on-primary/70 mb-8">We provide our industrial partners with real-time carbon reduction certificates to help achieve their 2030 Net Zero goals.</p>
+<button class="w-full py-4 border border-on-primary text-on-primary rounded-full hover:bg-on-primary hover:text-primary transition-all font-label-caps text-label-caps">
+                        DOWNLOAD REPORT
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Farmer Empowerment Narrative -->
+<section class="py-[160px] px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center max-w-2xl mx-auto mb-20">
+<span class="font-label-caps text-label-caps text-surface-tint tracking-widest">THE HUMAN ELEMENT</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mt-4">The hands that nurture.</h2>
+<p class="font-body-lg text-on-surface-variant mt-6">Sustainability is incomplete without social equity. We work directly with over 450 small-hold farmers, turning their agricultural waste into a secondary revenue stream.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Portrait 1 -->
+<div class="group">
+<div class="relative overflow-hidden rounded-lg aspect-[3/4] mb-6">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 scale-110 group-hover:scale-100" data-alt="A dignified portrait of a South Indian banana farmer standing in his plantation. He has a warm, weathered face and wears traditional organic cotton attire. Soft, natural evening light illuminates the scene, highlighting his connection to the land. High-end editorial style with shallow depth of field, focusing on his proud expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjo9b52IfKFDu3E32nJKbjxCxDceYVB2rnCNe56Vw1cBHULOyjVmiovTeHAgM6cYwVBlxiAlQjtPApeIRNtfMwD3mPMvysGc7DBFCrTOjIcvzL5EU0XV4mWsh6bUZOOQIhWe3daqbIgVeHZsbHUwi90F65AXx_h77H5WRsXE5vpn0S_N1J-wg-hOOEkphx8HAUfMau_AyuNtq0hRwIGvFXh4CDELy8Q9e66545T9uJuvJez1JpGwTYzxWJ8k5g6MEvOtfyN24ueDUV">
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-primary/80 to-transparent translate-y-full group-hover:translate-y-0 transition-all duration-500">
+<p class="text-on-primary font-body-md">"Now the stems that we used to burn provide for my daughter's education."</p>
+</div>
+</div>
+<h4 class="font-headline-md text-[24px] text-primary">Ramesh V.</h4>
+<p class="font-label-caps text-label-caps text-outline">PALLAKKAD COOPERATIVE</p>
+</div>
+<!-- Portrait 2 -->
+<div class="group md:mt-20">
+<div class="relative overflow-hidden rounded-lg aspect-[3/4] mb-6">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 scale-110 group-hover:scale-100" data-alt="A portrait of a woman worker in a clean, modern sustainable fiber processing facility. She is examining raw banana fiber with expert care. The lighting is soft and warm, reflecting an atmosphere of dignity and precision. Her smile is genuine, and the background is a blur of organic green tones and industrial minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpE0J7oMQHIBDZcIIh0JqlKNNJYYJaXgbfLPr_p6hk0GZd8xwBe-fuvP0CLcJdyA-RLR6W3ZrQwdnF6nT4QkAyP1-kSS-OOL9D4gT6SSqphLjhtNoA31DeDdI0iJ2t6RPPdawgEcK27m99g6Oht7uspnh4BKXF71YYMKSStDmU8-nLhjz5xyeusEOAWCrVujzUE4k6GWhHFLDCdNmJrsNZ4oo_5WAlqkvGxhL_bd0XZYXAoEjCUI95GX-XPFLauFyNR7CtEbpdzb-W">
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-primary/80 to-transparent translate-y-full group-hover:translate-y-0 transition-all duration-500">
+<p class="text-on-primary font-body-md">"Skill training has empowered 80 women in our village to lead fiber extraction."</p>
+</div>
+</div>
+<h4 class="font-headline-md text-[24px] text-primary">Lila Nair</h4>
+<p class="font-label-caps text-label-caps text-outline">PROCESSING LEAD</p>
+</div>
+<!-- Portrait 3 -->
+<div class="group">
+<div class="relative overflow-hidden rounded-lg aspect-[3/4] mb-6">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 scale-110 group-hover:scale-100" data-alt="A portrait of a young agricultural engineer in a field, holding a digital tablet and a raw banana leaf. He represents the fusion of traditional farming and modern technology. The setting is a lush, vibrant green plantation at dawn. The aesthetic is clean, professional, and hopeful, with a palette of deep greens and earthy browns." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd64LjKbEn3m3pgecG49XDTLcjHH2NLPlFQ0aC7Qh_fBwj1R9WN1Z71HoyRZlGJXqMI3uKrkfnrUPCeBBjh4ajiAmsUf-3NSDE8wexvrXBteWIaE6R9VRAeX_QWMmWdwpOGgbcnAeEeFtZX3gyGp0yXLmSoLEz4nwm3dRyCbGKp-Wg8wUQSOdmaoeKgj5cAchrpWa4YKxPTb6wYxelroHiKKsVovyVDKgkZAWjCNabpDuBStNxF7f8OwWBoLn7yn90LYvRIDtjTdw3">
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-primary/80 to-transparent translate-y-full group-hover:translate-y-0 transition-all duration-500">
+<p class="text-on-primary font-body-md">"We are proving that tech-enabled farming is the fastest path to regeneration."</p>
+</div>
+</div>
+<h4 class="font-headline-md text-[24px] text-primary">Karthik S.</h4>
+<p class="font-label-caps text-label-caps text-outline">AGRI-TECH SPECIALIST</p>
+</div>
+</div>
+</section>
+<!-- Global Exports / Certifications -->
+<section class="py-[120px] bg-surface-container">
+<div class="px-margin-desktop max-w-container-max mx-auto flex flex-wrap justify-center gap-20 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl">verified</span>
+<span class="font-label-caps text-label-caps">FSC CERTIFIED</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl">energy_savings_leaf</span>
+<span class="font-label-caps text-label-caps">100% COMPOSTABLE</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl">public</span>
+<span class="font-label-caps text-label-caps">GLOBAL EXPORT READY</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl">diversity_3</span>
+<span class="font-label-caps text-label-caps">FAIR TRADE PARTNER</span>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-primary text-on-primary w-full pt-20 pb-10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto mb-16">
+<div class="md:col-span-1">
+<div class="font-display-lg text-headline-lg text-on-primary mb-8">MPK</div>
+<p class="text-on-primary/70 max-w-xs">Pioneering the future of biodegradable materials through ancestral wisdom and modern engineering.</p>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-on-primary mb-6">RESOURCES</h5>
+<ul class="space-y-4">
+<li><a class="text-on-primary/70 hover:text-on-primary-container transition-colors" href="#">Mission</a></li>
+<li><a class="text-on-primary/70 hover:text-on-primary-container transition-colors" href="#">Circular Economy</a></li>
+<li><a class="text-on-primary/70 hover:text-on-primary-container transition-colors" href="#">Certifications</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-on-primary mb-6">GLOBAL</h5>
+<ul class="space-y-4">
+<li><a class="text-on-primary/70 hover:text-on-primary-container transition-colors" href="#">Global Exports</a></li>
+<li><a class="text-on-primary/70 hover:text-on-primary-container transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-primary/70 hover:text-on-primary-container transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-on-primary mb-6">NEWSLETTER</h5>
+<div class="relative">
+<input class="bg-transparent border-b border-on-primary/30 w-full py-3 text-on-primary focus:outline-none focus:border-on-primary transition-colors" placeholder="Email Address" type="email">
+<button class="absolute right-0 top-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="px-margin-desktop max-w-container-max mx-auto pt-8 border-t border-on-primary/10 text-center text-on-primary/50 text-[12px]">
+            © 2024 MPK. Crafted for a Sustainable Future.
+        </div>
+</footer>
+<script>
+        // Reveal on scroll logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up').forEach((el) => observer.observe(el));
+
+        // Sticky nav color change
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-white/80', 'py-4');
+                header.classList.remove('py-6');
+            } else {
+                header.classList.remove('bg-white/80', 'py-4');
+                header.classList.add('py-6');
+            }
+        });
+    </script>
+</body></html>

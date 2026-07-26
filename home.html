@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>MPK | Eco-Luxury Sustainable Living</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#bcf0ae",
+                        "surface-container": "#f0eded",
+                        "on-secondary-fixed": "#1b1c19",
+                        "tertiary": "#4b3500",
+                        "on-secondary-container": "#63635f",
+                        "secondary": "#5e5e5b",
+                        "on-primary-fixed-variant": "#23501e",
+                        "on-primary-container": "#9dd090",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#261900",
+                        "surface-variant": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#474744",
+                        "primary-container": "#2d5a27",
+                        "on-tertiary-container": "#e4bd72",
+                        "secondary-fixed": "#e4e2dd",
+                        "surface-bright": "#fcf9f8",
+                        "background": "#fcf9f8",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "on-background": "#1c1b1b",
+                        "secondary-fixed-dim": "#c8c6c2",
+                        "outline-variant": "#c2c9bb",
+                        "on-tertiary-fixed-variant": "#5d4201",
+                        "on-surface": "#1c1b1b",
+                        "outline": "#72796e",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#42493e",
+                        "inverse-surface": "#313030",
+                        "inverse-primary": "#a1d494",
+                        "inverse-on-surface": "#f3f0ef",
+                        "tertiary-fixed": "#ffdea5",
+                        "secondary-container": "#e1dfdb",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-fixed": "#002201",
+                        "surface-container-high": "#eae7e7",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#a1d494",
+                        "surface-tint": "#3b6934",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#e9c176",
+                        "primary": "#154212",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface": "#fcf9f8",
+                        "tertiary-container": "#674b0a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit-xl": "64px",
+                        "gutter": "24px",
+                        "unit-lg": "32px",
+                        "unit-sm": "8px",
+                        "container-max": "1200px",
+                        "margin-mobile": "20px",
+                        "unit-xs": "4px",
+                        "unit-md": "16px",
+                        "margin-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["DM Sans"],
+                        "body-lg": ["DM Sans"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["DM Sans"],
+                        "headline-xl": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .hero-clip {
+            clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+
+<style id="mpk-global-overrides">
+:root { --mpk-max: 1200px; }
+.mpk-header{
+  position:fixed;top:0;left:0;width:100%;z-index:9999;
+  background:rgba(252,249,244,.88);backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(11,46,24,.08);
+}
+.mpk-header-inner{
+  max-width:var(--mpk-max);margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
+}
+.mpk-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0b2e18;
+  font-family:"Playfair Display",serif;font-size:28px;font-weight:700;line-height:1}
+.mpk-logo{width:44px;height:44px;object-fit:contain;display:block}
+.mpk-nav{display:flex;align-items:center;justify-content:flex-end;gap:26px}
+.mpk-nav-link{position:relative;text-decoration:none;color:#424842;font:600 12px/1.2 Inter,Arial,sans-serif;
+  letter-spacing:.055em;white-space:nowrap;padding:10px 0;transition:.25s ease}
+.mpk-nav-link:hover,.mpk-nav-link.mpk-active{color:#0b2e18}
+.mpk-nav-link.mpk-active:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:#0b2e18;border-radius:2px}
+.mpk-menu{display:none;background:transparent;border:0;color:#0b2e18;cursor:pointer}
+body{padding-top:72px}
+body > main, body > section, body > header:not(.mpk-header), body > footer {max-width:100%}
+.max-w-container-max{max-width:1200px !important}
+@media (max-width:1024px){
+  .mpk-header-inner{padding:12px 20px}
+  .mpk-menu{display:block}
+  .mpk-nav{display:none;position:absolute;top:100%;left:16px;right:16px;flex-direction:column;align-items:stretch;
+    gap:2px;padding:14px 20px;background:#fcf9f4;border:1px solid rgba(11,46,24,.1);box-shadow:0 18px 45px rgba(0,0,0,.08)}
+  .mpk-nav.mpk-open{display:flex}
+  .mpk-nav-link{padding:13px 4px}
+}
+</style>
+
+</head>
+
+<body class="bg-background text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+    
+<header class="mpk-header">
+  <div class="mpk-header-inner">
+    <a class="mpk-brand" href="home.html" aria-label="MPK Home">
+      <img src="logo.png" alt="MPK logo" class="mpk-logo">
+      <span>MPK</span>
+    </a>
+    <nav class="mpk-nav" aria-label="Main navigation">
+      <a class="mpk-nav-link mpk-active" href="home.html">Home</a><a class="mpk-nav-link" href="about.html">About Us</a><a class="mpk-nav-link" href="manufacturing.html">Manufacturing</a><a class="mpk-nav-link" href="sustainability.html">Sustainability</a><a class="mpk-nav-link" href="industory.html">Industries We Serve</a><a class="mpk-nav-link" href="contact.html">Contact</a>
+    </nav>
+    <button class="mpk-menu" type="button" aria-label="Toggle menu" onclick="document.querySelector('.mpk-nav').classList.toggle('mpk-open')">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+</header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden bg-background">
+            <div
+                class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 min-h-[819px] items-center gap-gutter py-unit-xl">
+                <div class="z-10 space-y-unit-lg">
+                    <div
+                        class="flex items-center gap-2 text-primary font-label-md text-label-md uppercase tracking-widest">
+                        <span class="material-symbols-outlined text-sm"
+                            style="font-variation-settings: 'FILL' 1;">eco</span>
+                        Sustainable Living
+                    </div>
+                    <h1 class="font-headline-xl text-headline-xl text-on-surface leading-tight">
+                        Natural Products.<br>Better Planet.
+                    </h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                        Our banana fiber products are 100% natural, biodegradable and reusable. A perfect alternative to
+                        plastic for a greener tomorrow.
+                    </p>
+                    <div class="flex flex-wrap gap-unit-md pt-unit-md">
+                        <button
+                            class="bg-primary text-on-primary px-unit-xl py-unit-md rounded-lg font-label-md text-label-md flex items-center gap-2 hover:opacity-90 transition-all group">
+                            Explore Products
+                            <span
+                                class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+                        </button>
+                        <button
+                            class="border border-outline text-primary px-unit-xl py-unit-md rounded-lg font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container-low transition-all group">
+                            Learn More
+                            <span
+                                class="material-symbols-outlined transition-transform group-hover:translate-x-1">eco</span>
+                        </button>
+                    </div>
+                    <!-- Trust Badges -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-unit-xl">
+                        <div
+                            class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/30 flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary">potted_plant</span>
+                            <div>
+                                <p class="font-label-md text-label-md font-bold text-on-surface">100% Natural</p>
+                                <p class="text-[12px] text-on-surface-variant">Banana Fiber</p>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/30 flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary">recycling</span>
+                            <div>
+                                <p class="font-label-md text-label-md font-bold text-on-surface">Biodegradable</p>
+                                <p class="text-[12px] text-on-surface-variant">Eco Friendly</p>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/30 flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary">repeat</span>
+                            <div>
+                                <p class="font-label-md text-label-md font-bold text-on-surface">Reusable</p>
+                                <p class="text-[12px] text-on-surface-variant">Long Lasting</p>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/30 flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary">sanitizer</span>
+                            <div>
+                                <p class="font-label-md text-label-md font-bold text-on-surface">Chemical Free</p>
+                                <p class="text-[12px] text-on-surface-variant">Safe for You</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative h-full min-h-[500px] lg:min-h-0">
+                    <div class="absolute inset-0 hero-clip bg-secondary-container overflow-hidden rounded-bl-[120px]">
+                        <img class="w-full h-full object-cover"
+                            data-alt="A high-end editorial flat lay photograph of various luxury kitchenware items made from woven banana fiber, including bowls, plates, and a tall cylinder glass. The products are displayed on a light cream sandstone surface next to fresh, large green banana leaves under warm, directional sunlight. The scene feels organic, tactile, and high-quality, with deep shadows and soft highlights reflecting an eco-luxury brand identity."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLF1156FqhVFxNs5g1NfYmH6afJR92e48kh8UK2rpRMOo2_1xHh76I5Ab4uAWIvSkdMwMYjR-52WFECZB6XFkSbhngOJnGvZ0TTlNGyk0F8LxdA6aFcil-NOs7dZ8rcLRM0nqta3Pox5KqJbtIF2cMeDVVbV-TfyBZp3-YiLvMynwi940sqEq04di-Z-N4j6g6faB44bEPHGrpXuGKfv7JJWuZHfEI-7o4z_gTDeJaTHrBlTNrlNKsGvx5eJCnI8I9EUuV47r03jYf">
+                    </div>
+                    <div
+                        class="absolute top-10 right-10 bg-white/80 backdrop-blur-sm p-6 rounded-full border border-tertiary-fixed w-32 h-32 flex flex-col items-center justify-center text-center shadow-lg animate-pulse">
+                        <span class="material-symbols-outlined text-tertiary text-3xl">verified</span>
+                        <span class="font-label-md text-label-md text-tertiary font-bold">ECO<br>FRIENDLY</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Product Range Section -->
+        <section class="py-unit-xl bg-surface">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center mb-unit-lg">
+                <div class="flex justify-center mb-unit-sm">
+                    <span class="material-symbols-outlined text-primary"
+                        style="font-variation-settings: 'FILL' 1;">eco</span>
+                </div>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface mb-unit-xs">Our Product Range</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">Sustainable. Durable. Designed for everyday
+                    use.</p>
+            </div>
+            <div
+                class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-2 md:grid-cols-5 gap-unit-md">
+                <!-- Category Card -->
+                <div class="group cursor-pointer">
+                    <div
+                        class="bg-surface-container-low rounded-xl overflow-hidden aspect-square mb-unit-sm relative border border-outline-variant/20 hover:border-primary/30 transition-colors">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="A minimalist studio product shot of a shallow bowl made of organic banana fiber texture. The lighting is soft and high-key against a clean clotted cream background, highlighting the natural imperfections and fibrous detail of the handcrafted bowl."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCexvurNnZIW3kS2zG9r3L2YA2x-RUpKEeoqENS3s-lFHGhaxwMVBqrlwQd_7vYSkvQX562oKIn0cvs6HqA5FStD6NUWzS51JGOSO1DACTDMOsvZjQW5metV0EVrB2VD23lV5GdaZAYDmPmUSIMJP8Jri97Uh2njwPLdHKunPzZQgIsDZMMrliHQDd7v_d2lBCNQuDE62ggjEdPVaAS5ZaLMT9oe6_bTu3vwQcUlNHgB1JyzkUOTcjqDmtcZ5koFQCxVVSmOeE4bz1m">
+                    </div>
+                    <h3
+                        class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors text-center text-xl">
+                        Bowls</h3>
+                    <div
+                        class="flex items-center justify-center gap-1 text-on-surface-variant font-label-md text-label-md mt-1 group-hover:translate-x-1 transition-transform">
+                        Explore <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </div>
+                </div>
+                <!-- Plates -->
+                <div class="group cursor-pointer">
+                    <div
+                        class="bg-surface-container-low rounded-xl overflow-hidden aspect-square mb-unit-sm relative border border-outline-variant/20 hover:border-primary/30 transition-colors">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="A large, round banana fiber dining plate centered on a textured beige linen cloth. The plate shows a rich, earthy brown tone with visible natural fibers. The setting is clean and high-end editorial style."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFjMhh8neTm0m430aRPGA8ZVfL_rkW8HhZ1F_vC8aRat1k3LWBJp8xMHh2Id1-NDdfgS9T_pIqQIu9P1WPvQVYuA-U4bXPPrk2P-Xk9imL1VpKeVjy3QSeCYHsSErYmJteU3V1iT_cAVNxV0y_0W456zgjSfowIHS0D8-tD8PIAeQURq_AuYsvAaG31D_UR1poXn6ivFha28Q4iNdO996Gr4F4s_3FJuxLKmPBuDSq1E2_bQF8ZOTIWMtzx-_zrmvytT4bOvH7Lln0">
+                    </div>
+                    <h3
+                        class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors text-center text-xl">
+                        Plates</h3>
+                    <div
+                        class="flex items-center justify-center gap-1 text-on-surface-variant font-label-md text-label-md mt-1 group-hover:translate-x-1 transition-transform">
+                        Explore <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </div>
+                </div>
+                <!-- Glasses -->
+                <div class="group cursor-pointer">
+                    <div
+                        class="bg-surface-container-low rounded-xl overflow-hidden aspect-square mb-unit-sm relative border border-outline-variant/20 hover:border-primary/30 transition-colors">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="A tall, minimalist drinking vessel or glass crafted from reinforced natural banana fiber. The texture is grainy and tactile, emphasizing its eco-friendly origin. Shot in a bright, modern studio setting with soft ambient shadows."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUteXlJEQJncnZYJTH_SuSMf62ysDZCdrSBXIAAnEEDpLzBi5p0U21lXbHUhXIsFdItjLic1bqBk6hbmglN7NvL3AXYtG3soa8rFG0Imbkb89MrfLT9xfyerIKrScNRiKDrGOdIZpOqPgT_VI6dRugOHtElvIfc1J-dXj3ZvNtL99G7lJkwNfc0ORWvj2VtFi61oPGInLA2n2Puc9J_poZ0HLrVYBwKF84r0yoq2ggegUfFidOqIh5gRLstDA5rDpEGbghKZSd9nzK">
+                    </div>
+                    <h3
+                        class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors text-center text-xl">
+                        Glasses</h3>
+                    <div
+                        class="flex items-center justify-center gap-1 text-on-surface-variant font-label-md text-label-md mt-1 group-hover:translate-x-1 transition-transform">
+                        Explore <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </div>
+                </div>
+                <!-- Trays -->
+                <div class="group cursor-pointer">
+                    <div
+                        class="bg-surface-container-low rounded-xl overflow-hidden aspect-square mb-unit-sm relative border border-outline-variant/20 hover:border-primary/30 transition-colors">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="An elegant rectangular serving tray made of pressed banana leaf fibers. The tray has slightly raised edges and a beautiful mottled brown texture. It sits on a premium marble surface with a sprig of rosemary beside it."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL5nKXgwRmFuniIH8TMkC6iVp1ACF6m-sT6sxvI7kQ7AmVZztxse5j0ec8eAt7450twN6ly-WivYmjfbGqiM6nlyF71Oai9x3uF5rTi76LgizWijwnGdD7saW3_69SZh-NAowOLg23OemREp7RivbWYo4obkAeglhwggZfLTxTEUbq7qbWZJj1eotJDoKSp3QzXBj9S3mLgHjXDdBvjSHRM4-BmOGGiX5zWDKrwBuN8xndjEcb2l5uxJLqW089c7BlvjHucbzYJqgB">
+                    </div>
+                    <h3
+                        class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors text-center text-xl">
+                        Trays</h3>
+                    <div
+                        class="flex items-center justify-center gap-1 text-on-surface-variant font-label-md text-label-md mt-1 group-hover:translate-x-1 transition-transform">
+                        Explore <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </div>
+                </div>
+                <!-- Cutlery -->
+                <div class="group cursor-pointer">
+                    <div
+                        class="bg-surface-container-low rounded-xl overflow-hidden aspect-square mb-unit-sm relative border border-outline-variant/20 hover:border-primary/30 transition-colors">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="A matching set of sustainable cutlery including a spoon, fork, and knife, all fashioned from biodegradable natural fibers. They are arranged neatly on a dark wooden background, showcasing their organic finish and durable craftsmanship."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO-PW2aJ68I-AmVmd-bNiczciKHloqJfqr0QMDFPmMBHvJjpUnSaUvgBqdX5jh9OuOTFKb5XO_NQb3dnAoDsaH5RJQBZN3STJKdpJijS08E3HloTANFZAp0dTP5aH-3MoJSknXC-rHndlGwVkeDICNyR7NKevAr8iwbdZIlU_JC9ZrIXtbHVN5JJT_X4UQXHTvZ-axxJeJBBzo9_-jMdV4FtzK_hhECGjxoMS5yqXjOxXCmThvJAW0jcRcoU2f0hB8Yo2r6cDaBBG8">
+                    </div>
+                    <h3
+                        class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors text-center text-xl">
+                        Cutlery</h3>
+                    <div
+                        class="flex items-center justify-center gap-1 text-on-surface-variant font-label-md text-label-md mt-1 group-hover:translate-x-1 transition-transform">
+                        Explore <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- About Us Section -->
+        <section class="py-unit-xl bg-surface-container-lowest">
+            <div
+                class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-unit-xl items-center">
+                <div class="relative">
+                    <div class="rounded-xl overflow-hidden shadow-2xl relative z-10 border-[12px] border-white">
+                        <img class="w-full h-[500px] object-cover"
+                            data-alt="A close-up, high-detail lifestyle shot of stacked banana fiber bowls and plates on a rustic wooden table. Behind them, bundled dry fibers and raw banana stems illustrate the manufacturing process. The lighting is warm and golden-hour style, emphasizing the craft and sustainability of the brand."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWX9knTrHILjtk1CevMfriqxsQs9JMvnOP6TqKNcE6_E4nvlF96ybqkxJ7bxxy_EHRkwx0qV9-TLpOMa1aqBtA2Bl3QOBiyXX9FyTnFSP5c5xDeU8lH-4ZZAN708uIc0oBFJN9LgOXrmkpm4dVj140cIbleWq3i6R8zuPFRzzAqh2w_Oh94MJdED1tQBLlPVEddzXXC0KW1rhaVQZIxI6q7rPMRFMLt_g2HcNyjybQ2Atux529dmQ9zhxZJCDT8YeK7f5-UBaVp-lY">
+                    </div>
+                    <div
+                        class="absolute -bottom-8 -left-8 w-48 h-48 bg-primary-fixed rounded-full -z-10 opacity-30 blur-2xl">
+                    </div>
+                    <div
+                        class="absolute -top-8 -right-8 w-64 h-64 bg-tertiary-fixed rounded-full -z-10 opacity-20 blur-3xl">
+                    </div>
+                </div>
+                <div class="space-y-unit-lg pl-0 lg:pl-12">
+                    <div
+                        class="flex items-center gap-2 text-primary font-label-md text-label-md uppercase tracking-widest">
+                        <span class="material-symbols-outlined text-sm"
+                            style="font-variation-settings: 'FILL' 1;">info</span>
+                        About Us
+                    </div>
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface leading-tight">
+                        Products That Care<br>for You &amp; Nature
+                    </h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant">
+                        We transform banana fibers, a natural agricultural waste, into high quality, durable and
+                        reusable everyday products. Our mission is to reduce plastic waste and promote a healthy,
+                        sustainable lifestyle for everyone.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter py-unit-md">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-primary/10 p-3 rounded-lg">
+                                <span class="material-symbols-outlined text-primary">recycling</span>
+                            </div>
+                            <div>
+                                <h4 class="font-label-md text-label-md font-bold text-on-surface">Reduces Plastic Waste
+                                </h4>
+                                <p class="text-[13px] text-on-surface-variant">A step towards a cleaner earth</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-primary/10 p-3 rounded-lg">
+                                <span class="material-symbols-outlined text-primary">groups</span>
+                            </div>
+                            <div>
+                                <h4 class="font-label-md text-label-md font-bold text-on-surface">Supports Farmers</h4>
+                                <p class="text-[13px] text-on-surface-variant">Empowering rural communities</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-primary/10 p-3 rounded-lg">
+                                <span class="material-symbols-outlined text-primary">nature_people</span>
+                            </div>
+                            <div>
+                                <h4 class="font-label-md text-label-md font-bold text-on-surface">Sustainable Choice
+                                </h4>
+                                <p class="text-[13px] text-on-surface-variant">Better for you, better for nature</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-primary/10 p-3 rounded-lg">
+                                <span class="material-symbols-outlined text-primary">handshake</span>
+                            </div>
+                            <div>
+                                <h4 class="font-label-md text-label-md font-bold text-on-surface">Made with Care</h4>
+                                <p class="text-[13px] text-on-surface-variant">Crafted with precision and passion</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="bg-primary text-on-primary px-unit-xl py-unit-md rounded-lg font-label-md text-label-md hover:bg-primary/90 transition-all">Know
+                        More About Us</button>
+                </div>
+            </div>
+        </section>
+        <!-- Best Sellers Carousel -->
+        <section class="py-unit-xl bg-surface relative overflow-hidden">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center mb-unit-lg">
+                <div class="flex justify-center mb-unit-sm">
+                    <span class="material-symbols-outlined text-primary"
+                        style="font-variation-settings: 'FILL' 1;">eco</span>
+                </div>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface mb-unit-xs">Best Sellers</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">Most loved by our customers</p>
+            </div>
+            <div class="relative group">
+                <div
+                    class="flex gap-unit-md overflow-x-auto hide-scrollbar px-margin-mobile md:px-margin-desktop snap-x snap-mandatory">
+                    <!-- Product Card 1 -->
+                    <div
+                        class="min-w-[280px] md:min-w-[300px] flex-shrink-0 snap-start bg-white rounded-xl overflow-hidden border border-outline-variant/30 hover:shadow-xl transition-all duration-300">
+                        <div class="relative aspect-square overflow-hidden group">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Premium banana fiber bowl product shot, perfectly centered. Earthy tones with visible fiber detail, luxurious minimal aesthetic."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuANMcTb03-UZSmxbk6JFKTA4yfpqQdxC3xiv5Ko8l0mKYElRTHmV1NguoyCh0_wqxX9OgORhe0kVUfLwecE_gfeKuwdDpCwNU1BPxEUSNJGxqmsOacIhSzB8ajdS4uPNUhU9LWojXIeXP299xPzyPuq4A2dqUUP8Mh9LmFPsGHJMI-_7SCceXeLJdNmyvA5bDI_borcpCJ-ZxhD-V7JPWGgqDBuKbnko3v_vpCNVLCTwLTou_ge_a5E_67JsA03c4kKVN7JmOLctC4_">
+                            <button
+                                class="absolute top-4 right-4 bg-white/80 backdrop-blur-md p-2 rounded-full material-symbols-outlined text-on-surface-variant hover:text-error transition-colors">favorite</button>
+                        </div>
+                        <div class="p-unit-md space-y-unit-sm">
+                            <h4 class="font-headline-md text-headline-md text-lg text-on-surface">Banana Fiber Bowl</h4>
+                            <p class="text-primary font-bold text-lg">₹120</p>
+                            <button
+                                class="w-full bg-primary text-on-primary py-3 rounded-lg flex items-center justify-center gap-2 font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all">
+                                <span class="material-symbols-outlined text-sm">shopping_cart</span> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product Card 2 -->
+                    <div
+                        class="min-w-[280px] md:min-w-[300px] flex-shrink-0 snap-start bg-white rounded-xl overflow-hidden border border-outline-variant/30 hover:shadow-xl transition-all duration-300">
+                        <div class="relative aspect-square overflow-hidden group">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="High-end banana fiber dining plate on a stone background, organic lighting, minimalist eco-luxury vibe."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbl0RqbIoj9B98yHX2hDzBzsng21UipWZGfxDx-0tbIMC12bXZVSXRMu2cNfL_-BzUOwCD_MU0MrFtcAmByP_cI3tjFXhUE_s-Y1ng34UT4vBpS29v0YtrdzEBHXg_91rwHBm9a1Zpeh5YxO80rfHwkHjTPmHxhPACXIsh31AHZRgafZSR9P3OMaIwbMZgFk2_aNg3KwSAY31QhtvJlgizDC08Amyxp1S3KqItpmsrBe8h-hI9UvWRRihO7Qu76qK0dlWxOSa_1zMB">
+                            <button
+                                class="absolute top-4 right-4 bg-white/80 backdrop-blur-md p-2 rounded-full material-symbols-outlined text-on-surface-variant hover:text-error transition-colors">favorite</button>
+                        </div>
+                        <div class="p-unit-md space-y-unit-sm">
+                            <h4 class="font-headline-md text-headline-md text-lg text-on-surface">Banana Fiber Plate
+                            </h4>
+                            <p class="text-primary font-bold text-lg">₹150</p>
+                            <button
+                                class="w-full bg-primary text-on-primary py-3 rounded-lg flex items-center justify-center gap-2 font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all">
+                                <span class="material-symbols-outlined text-sm">shopping_cart</span> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product Card 3 -->
+                    <div
+                        class="min-w-[280px] md:min-w-[300px] flex-shrink-0 snap-start bg-white rounded-xl overflow-hidden border border-outline-variant/30 hover:shadow-xl transition-all duration-300">
+                        <div class="relative aspect-square overflow-hidden group">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Handcrafted banana fiber drinking glass, rich texture, high-contrast studio lighting."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwL6EJufO25zTuqI5oDrgbZpAGBnVNhVMKtYf9WBGMTr9eV7_m0l2ZHQr63V3N8tw-i4KFQxrjDHrWZD94QeUQHERUp4S3b0LgI9AwxW1VO-DGuuLh-_rjCzGa7ZdEk6FJnE2uTDROM_y2NABSvbNqbtEJLCnNQ5fn_Yqu6BjLhlzzERJ1yXB8LaX5qTpuQ4uWci9-77Mdik6BeAxLZcwNUrIlZkBcPMe02f8hvr20KPWfYptWhWmHxh-IpIozAQUXBEGjOjPcdQWU">
+                            <button
+                                class="absolute top-4 right-4 bg-white/80 backdrop-blur-md p-2 rounded-full material-symbols-outlined text-on-surface-variant hover:text-error transition-colors">favorite</button>
+                        </div>
+                        <div class="p-unit-md space-y-unit-sm">
+                            <h4 class="font-headline-md text-headline-md text-lg text-on-surface">Banana Fiber Glass
+                            </h4>
+                            <p class="text-primary font-bold text-lg">₹100</p>
+                            <button
+                                class="w-full bg-primary text-on-primary py-3 rounded-lg flex items-center justify-center gap-2 font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all">
+                                <span class="material-symbols-outlined text-sm">shopping_cart</span> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product Card 4 -->
+                    <div
+                        class="min-w-[280px] md:min-w-[300px] flex-shrink-0 snap-start bg-white rounded-xl overflow-hidden border border-outline-variant/30 hover:shadow-xl transition-all duration-300">
+                        <div class="relative aspect-square overflow-hidden group">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Sleek banana fiber tray, minimalist design, earthy brown tones, eco-conscious aesthetic."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyVaVEsSThtrxEThwnXxdR6upDsGpX8pPZ4q5tP4110JyDfVQsIi0D1idA5VNhF3xiFeQYxftpNRZPugyq5Ve1gGFCCobqDbD0GMvSy5BbARlNDEeY2HsdeNkwzj07ycsyY3uZRuxn6cDsYnxygA5PLaMzGiUy8F0SuWamY-r9W0c-u_yUelSUHDvJHBlX9YtnBJ9v3b9yiWtfZlkIns4hbOsksXVPwmFNfMxvMbyBgHoWWTD-Ap4CMlyCe2iqEnFkFyHq0tJa59vM">
+                            <button
+                                class="absolute top-4 right-4 bg-white/80 backdrop-blur-md p-2 rounded-full material-symbols-outlined text-on-surface-variant hover:text-error transition-colors">favorite</button>
+                        </div>
+                        <div class="p-unit-md space-y-unit-sm">
+                            <h4 class="font-headline-md text-headline-md text-lg text-on-surface">Banana Fiber Tray</h4>
+                            <p class="text-primary font-bold text-lg">₹180</p>
+                            <button
+                                class="w-full bg-primary text-on-primary py-3 rounded-lg flex items-center justify-center gap-2 font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all">
+                                <span class="material-symbols-outlined text-sm">shopping_cart</span> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Product Card 5 -->
+                    <div
+                        class="min-w-[280px] md:min-w-[300px] flex-shrink-0 snap-start bg-white rounded-xl overflow-hidden border border-outline-variant/30 hover:shadow-xl transition-all duration-300">
+                        <div class="relative aspect-square overflow-hidden group">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Full banana fiber cutlery set, high-end editorial product shot, natural linen background."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuABihFM9yydJOitPSoiozbAtW3o2Wcmfcxy_qxcCtxnWx355cspv_pNlG0rBpR4WNj8l1wRMaoTEynyRB5JWfVbpjqi_fmaFs6gqqNbOXpMx1UQ-kPnBUoGI4Fb8THo1vwS3nwMmPTm7Gb8NGOw7wOfHzbvjDweHUwj7VRyX0ytx9R4swKzTFJDOhHsS8pz7gD4gAjjx0nIZCQqOicxptjpQKlX69Hb4NQCyE1NkU8_LlKjN9rZ9cVirvLgcAoCaU0qqZBV2KZQ0J_L">
+                            <button
+                                class="absolute top-4 right-4 bg-white/80 backdrop-blur-md p-2 rounded-full material-symbols-outlined text-on-surface-variant hover:text-error transition-colors">favorite</button>
+                        </div>
+                        <div class="p-unit-md space-y-unit-sm">
+                            <h4 class="font-headline-md text-headline-md text-lg text-on-surface">Cutlery Set</h4>
+                            <p class="text-primary font-bold text-lg">₹80</p>
+                            <button
+                                class="w-full border-2 border-primary text-primary py-3 rounded-lg flex items-center justify-center gap-2 font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all">
+                                <span class="material-symbols-outlined text-sm">notifications</span> Subscribe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Navigation Arrows -->
+                <button
+                    class="absolute left-10 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur-md w-12 h-12 rounded-full hidden md:flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition-all text-on-surface-variant">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+                <button
+                    class="absolute right-10 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur-md w-12 h-12 rounded-full hidden md:flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition-all text-on-surface-variant">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+            </div>
+        </section>
+        <!-- Newsletter Section -->
+        <section class="py-unit-xl bg-surface-container-high border-y border-outline-variant/30">
+            <div class="max-w-[800px] mx-auto px-margin-mobile text-center">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-unit-sm">Join the Green Movement</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-unit-lg">Sign up for our newsletter to
+                    receive the latest updates on sustainable living and exclusive offers on our eco-friendly products.
+                </p>
+                <form class="flex flex-col md:flex-row gap-4">
+                    <input
+                        class="flex-grow px-unit-lg py-4 rounded-lg bg-surface border border-outline focus:border-primary focus:ring-0 text-on-surface font-body-md text-body-md"
+                        placeholder="Enter your email" type="email">
+                    <button
+                        class="bg-primary text-on-primary px-unit-xl py-4 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-container dark:bg-surface-container-highest full-width mt-unit-xl">
+        <div
+            class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-unit-xl max-w-container-max mx-auto">
+            <div class="space-y-unit-md">
+                <span
+                    class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">MPK</span>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    We create eco-friendly, reusable banana fiber products that help reduce plastic waste and build a
+                    greener planet.
+                </p>
+                <div class="flex gap-4">
+                    <a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><img alt="FB"
+                            class="w-6 opacity-60"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsBWkhHitQjpQwlyp0ugBiDwxd16RpQGUVusu9WEX2M44sQbE2wbrjiDqkGT2JVqoe8W8X1jcjaMfJzw1ScCXzxD48oVbm70R9JtqWT-Yy9Bk62mttdf8SovTMbocVxK6H3Bic51joemONP1xW3-sfLXDhPsZOLwAFDM6-60VJRmyF9eUSsIU84nd_nM1JXHnQRpoMGeJU8Iy8AcvBA1LulS3YATITHhnTUnGqPs48Rf3YPa-6UxgXIPKXWeBk3l2rJOcRRNweeF-d"></a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><img alt="IG"
+                            class="w-6 opacity-60"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhKvQjTDNvViDihK9WxHEUez2xSzKxSHPybPDyQzCqDEXFOkzWaryrBAUKABphRRX2e9QUswCRpHZFfE-TLvGU3PuNLPGUmbMkTJ55_mtvuKIi7jNYO1DfmDTjZ8D1HpuxUhJl33E6GLx3r0MI3gL3qUW86ykoTW6rCw1hmNiGgaG85ki8SlnFeGaKWqIsXhu5l_IgDWH1UqD1S1lBCxOr5UhVBhKdpbImqyC-YRkXgDgpihfAg-HimEcPUZaOEOwwuw4QyMrKvCIb"></a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><img alt="LI"
+                            class="w-6 opacity-60"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDYeUn91cDLZyAsMkocIXLl2riMe0ShIHwm5ym3-dxj0weA-wxB_bLVu1zpK_u8NMz6Hc3Ei4GwQTh2aNBsyS1TroDs1WftT2EoBKCY8eMxKJC9hRmQ-Pj-a8W00GtSoG1SThQQsf0Yu-vdOE1eFwViYkEKbyhUleFtz8VOeEW7fn6OhpCjB570koz2oGw-r1m-rNm4whH_bsNv2NEK2tWpJRZSvDSWbnf-eHVtq3tK5euz94Sod9ORtzcGE0TujYaoGEwfJNOf8XW"></a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><img alt="TW"
+                            class="w-6 opacity-60"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD24NCj3eGaOQjjcRnVXXS9UMiUjN1cINAFIU3kxK6q-HMGDZBnrrsbWR_Fdz30NPJeDu4H8Ny6KsA792kaGqXOGrUcBsOv_F5SC13BmVHvrigsF5DwG-cVCpOTWLdKnMqBuVDEJvOBfZ3mf0jMuWK2JjMEgbSeyujgYi97xH4w49R1fOXiCncTlFGNvv1E5q_OqWjwN-ixSp42P8bshjSMYZVRvH9GI1AXZsRw5Lygkng0K7t-fe-2r4wyLA0JCoMY2HJiuaOW32B4"></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-label-md text-label-md font-bold text-on-surface mb-unit-md">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">Home</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">About Us</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">Sustainability</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">Why Us</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-label-md text-label-md font-bold text-on-surface mb-unit-md">Products</h4>
+                <ul class="space-y-2">
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">Bowls</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">Plates</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">Glasses</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">Trays</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">Cutlery</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-label-md text-label-md font-bold text-on-surface mb-unit-md">Support</h4>
+                <ul class="space-y-2">
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">FAQs</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">Shipping &amp; Delivery</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">Returns &amp; Refunds</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline underline-offset-4 transition-colors duration-200"
+                            href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div
+            class="border-t border-outline-variant/30 py-unit-md px-margin-desktop flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto gap-4">
+            <p class="font-label-md text-label-md text-on-surface-variant">© 2024 MPK. All rights reserved.</p>
+            <p class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">Designed with <span
+                    class="material-symbols-outlined text-xs text-error"
+                    style="font-variation-settings: 'FILL' 1;">favorite</span> for a sustainable future.</p>
+        </div>
+    </footer>
+    <script>
+        // Micro-interactions and subtle scroll effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-8');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section > div').forEach(el => {
+                el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+
+</html>

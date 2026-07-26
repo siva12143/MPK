@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Contact Us | MPK</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Playfair+Display:wght@100..900&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#4e6953",
+                        "surface-tint": "#43664b",
+                        "surface": "#fcf9f4",
+                        "tertiary-container": "#573713",
+                        "surface-bright": "#fcf9f4",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#eebd8e",
+                        "secondary-container": "#c9e7cc",
+                        "primary-fixed": "#c5ecc9",
+                        "primary-container": "#23452c",
+                        "on-surface-variant": "#424842",
+                        "tertiary-fixed": "#ffdcbd",
+                        "on-primary-fixed": "#00210c",
+                        "outline": "#727971",
+                        "tertiary": "#3e2201",
+                        "on-primary-fixed-variant": "#2c4e34",
+                        "surface-container": "#f0ede9",
+                        "secondary-fixed": "#cceacf",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#61401b",
+                        "surface-container-high": "#ebe8e3",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#334d38",
+                        "primary": "#0b2e18",
+                        "inverse-on-surface": "#f3f0eb",
+                        "surface-dim": "#dcdad5",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#31302d",
+                        "secondary": "#4a654f",
+                        "outline-variant": "#c2c8bf",
+                        "on-tertiary-fixed": "#2c1600",
+                        "surface-container-low": "#f6f3ee",
+                        "on-tertiary-container": "#cea073",
+                        "background": "#fcf9f4",
+                        "inverse-primary": "#a9d0ae",
+                        "on-error": "#ffffff",
+                        "on-surface": "#1c1c19",
+                        "secondary-fixed-dim": "#b0ceb4",
+                        "surface-container-highest": "#e5e2dd",
+                        "on-secondary-fixed": "#062010",
+                        "surface-variant": "#e5e2dd",
+                        "primary-fixed-dim": "#a9d0ae",
+                        "on-background": "#1c1c19",
+                        "on-primary-container": "#8cb292",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "80px",
+                        "margin-mobile": "24px",
+                        "container-max": "1200px",
+                        "stack-unit": "8px",
+                        "gutter": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "600"}],
+                        "display-lg": ["84px", {"lineHeight": "92px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-panel {
+            background: rgba(252, 249, 244, 0.1);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .input-elegant {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #31302d;
+            border-radius: 0;
+            padding: 12px 0;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-elegant:focus {
+            outline: none;
+            box-shadow: none;
+            border-color: #0b2e18;
+        }
+    </style>
+
+<style id="mpk-global-overrides">
+:root { --mpk-max: 1200px; }
+.mpk-header{
+  position:fixed;top:0;left:0;width:100%;z-index:9999;
+  background:rgba(252,249,244,.88);backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(11,46,24,.08);
+}
+.mpk-header-inner{
+  max-width:var(--mpk-max);margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
+}
+.mpk-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0b2e18;
+  font-family:"Playfair Display",serif;font-size:28px;font-weight:700;line-height:1}
+.mpk-logo{width:44px;height:44px;object-fit:contain;display:block}
+.mpk-nav{display:flex;align-items:center;justify-content:flex-end;gap:26px}
+.mpk-nav-link{position:relative;text-decoration:none;color:#424842;font:600 12px/1.2 Inter,Arial,sans-serif;
+  letter-spacing:.055em;white-space:nowrap;padding:10px 0;transition:.25s ease}
+.mpk-nav-link:hover,.mpk-nav-link.mpk-active{color:#0b2e18}
+.mpk-nav-link.mpk-active:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:#0b2e18;border-radius:2px}
+.mpk-menu{display:none;background:transparent;border:0;color:#0b2e18;cursor:pointer}
+body{padding-top:72px}
+body > main, body > section, body > header:not(.mpk-header), body > footer {max-width:100%}
+.max-w-container-max{max-width:1200px !important}
+@media (max-width:1024px){
+  .mpk-header-inner{padding:12px 20px}
+  .mpk-menu{display:block}
+  .mpk-nav{display:none;position:absolute;top:100%;left:16px;right:16px;flex-direction:column;align-items:stretch;
+    gap:2px;padding:14px 20px;background:#fcf9f4;border:1px solid rgba(11,46,24,.1);box-shadow:0 18px 45px rgba(0,0,0,.08)}
+  .mpk-nav.mpk-open{display:flex}
+  .mpk-nav-link{padding:13px 4px}
+}
+</style>
+
+</head>
+
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+    
+<header class="mpk-header">
+  <div class="mpk-header-inner">
+    <a class="mpk-brand" href="home.html" aria-label="MPK Home">
+      <img src="logo.png" alt="MPK logo" class="mpk-logo">
+      <span>MPK</span>
+    </a>
+    <nav class="mpk-nav" aria-label="Main navigation">
+      <a class="mpk-nav-link" href="home.html">Home</a><a class="mpk-nav-link" href="about.html">About Us</a><a class="mpk-nav-link" href="manufacturing.html">Manufacturing</a><a class="mpk-nav-link" href="sustainability.html">Sustainability</a><a class="mpk-nav-link" href="industory.html">Industries We Serve</a><a class="mpk-nav-link mpk-active" href="contact.html">Contact</a>
+    </nav>
+    <button class="mpk-menu" type="button" aria-label="Toggle menu" onclick="document.querySelector('.mpk-nav').classList.toggle('mpk-open')">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+</header>
+
+    <!-- Hero Section -->
+    <header class="pt-40 pb-20 px-margin-desktop max-w-container-max mx-auto">
+        <div class="reveal-up">
+            <span class="font-label-caps text-label-caps text-surface-tint uppercase tracking-widest mb-6 block">Get in
+                Touch</span>
+            <h1 class="font-display-lg text-display-lg text-primary max-w-4xl mb-12">Let’s craft a sustainable
+                partnership.</h1>
+        </div>
+    </header>
+    <!-- Contact Content Grid -->
+    <main class="px-margin-desktop max-w-container-max mx-auto mb-40">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+            <!-- Inquiry Form Container -->
+            <section
+                class="lg:col-span-7 bg-surface-container-lowest rounded-lg p-12 shadow-sm border border-outline-variant/10 reveal-up"
+                style="transition-delay: 0.1s;">
+                <h2 class="font-headline-md text-headline-md text-primary mb-8">Send an Inquiry</h2>
+                <form class="space-y-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div class="flex flex-col">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant mb-2">FULL
+                                NAME</label>
+                            <input class="input-elegant" placeholder="John Doe" type="text">
+                        </div>
+                        <div class="flex flex-col">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant mb-2">EMAIL
+                                ADDRESS</label>
+                            <input class="input-elegant" placeholder="john@company.com" type="email">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div class="flex flex-col">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant mb-2">COMPANY</label>
+                            <input class="input-elegant" placeholder="Organic Solutions Inc." type="text">
+                        </div>
+                        <div class="flex flex-col">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant mb-2">INDUSTRY</label>
+                            <select class="input-elegant cursor-pointer">
+                                <option>Hospitality</option>
+                                <option>Retail</option>
+                                <option>Manufacturing</option>
+                                <option>Medical</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="font-label-caps text-label-caps text-on-surface-variant mb-2">MESSAGE</label>
+                        <textarea class="input-elegant resize-none" placeholder="Tell us about your requirements..."
+                            rows="4"></textarea>
+                    </div>
+                    <div class="pt-6">
+                        <button
+                            class="bg-primary text-on-primary font-label-caps text-label-caps px-12 py-5 rounded-full hover:bg-primary-container hover:shadow-lg transition-all duration-500 w-full md:w-auto"
+                            type="submit">
+                            SEND INQUIRY
+                        </button>
+                    </div>
+                </form>
+            </section>
+            <!-- Information Sidebar -->
+            <aside class="lg:col-span-5 space-y-12">
+                <!-- Factory & Office Info -->
+                <div class="reveal-up" style="transition-delay: 0.2s;">
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="font-label-caps text-label-caps text-surface-tint mb-4">HEADQUARTERS</h3>
+                            <p class="font-headline-md text-headline-md text-primary leading-tight">Green Valley
+                                Industrial Estate, Plot 42, Bangalore, KA 560001</p>
+                        </div>
+                        <div>
+                            <h3 class="font-label-caps text-label-caps text-surface-tint mb-4">DIRECT CHANNELS</h3>
+                            <div class="space-y-4">
+                                <a class="flex items-center gap-4 group" href="mailto:hello@bioreusables.in">
+                                    <span
+                                        class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">mail</span>
+                                    <span
+                                        class="font-body-lg text-body-lg text-on-surface group-hover:text-primary transition-colors">hello@bioreusables.in</span>
+                                </a>
+                                <a class="flex items-center gap-4 group" href="tel:+919876543210">
+                                    <span
+                                        class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">call</span>
+                                    <span
+                                        class="font-body-lg text-body-lg text-on-surface group-hover:text-primary transition-colors">+91
+                                        (80) 2456-7890</span>
+                                </a>
+                                <a class="flex items-center gap-4 group text-on-secondary-container" href="#">
+                                    <span class="material-symbols-outlined font-variation-settings-fill-1">chat</span>
+                                    <span class="font-body-lg text-body-lg font-bold">Connect on WhatsApp</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Global CTA Card -->
+                <div class="bg-primary p-10 rounded-lg text-on-primary reveal-up" style="transition-delay: 0.3s;">
+                    <h3 class="font-headline-md text-headline-md mb-4">Global Business Enquiry</h3>
+                    <p class="font-body-md text-on-primary/80 mb-8">Looking for international distribution or bulk
+                        exports? Our dedicated global team is ready to assist you with certifications and logistics.</p>
+                    <button
+                        class="border border-on-primary/30 text-on-primary px-8 py-3 rounded-full font-label-caps text-label-caps hover:bg-on-primary hover:text-primary transition-all duration-300">
+                        Export Desk
+                    </button>
+                </div>
+                <!-- Map Integration -->
+                <div class="rounded-lg overflow-hidden h-64 shadow-sm reveal-up" style="transition-delay: 0.4s;">
+                    <div class="w-full h-full bg-surface-container-high relative flex items-center justify-center">
+                        <img class="w-full h-full object-cover grayscale opacity-60"
+                            data-alt="A minimalist, high-end stylized map of Bangalore, India, using a sophisticated color palette of Forest Green and Warm Ivory. The map features clean geometric lines and elegant typography. The overall aesthetic is professional, architectural, and serene, fitting a luxury sustainable brand's identity."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcHbku4ePlfsQKy6ABjn4q7LxB802vmgRJGf5lOb-wWFY6a_tyNTR0obChUinsVpviFEv2AmU8OWBg8n0sR_oswQh0oJnP926d-6Of901yyArBotv5k1kQIKypx_JgnLqxW62GEfNxfJLa3MANkwkqBGQ59tJMBGMo9k9hblgdaWvImLvfvL8L-V4fOqQuQ1GtMjqZLQJox866NZq0lUTQnuylH-mSCdp4Fl-S2zJ6KBTuhJEmnPXF-e6r7556jFKRNel3-crfUG5K">
+                        <div class="absolute inset-0 bg-primary/5"></div>
+                        <div class="absolute flex flex-col items-center">
+                            <span class="material-symbols-outlined text-primary text-4xl mb-2"
+                                style="font-variation-settings: 'FILL' 1;">location_on</span>
+                            <span
+                                class="bg-surface px-4 py-2 rounded-full shadow-lg font-label-caps text-label-caps text-primary">BANGALORE
+                                HQ</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <!-- Branding Bar / Trust Signals -->
+    <section class="bg-surface-container py-20 overflow-hidden mb-40">
+        <div class="px-margin-desktop max-w-container-max mx-auto">
+            <h4 class="font-label-caps text-label-caps text-center text-on-surface-variant mb-12">GLOBAL STANDARDS &amp;
+                CERTIFICATIONS</h4>
+            <div
+                class="flex flex-wrap justify-center items-center gap-16 opacity-50 grayscale hover:grayscale-0 transition-all duration-700">
+                <span class="font-display-lg text-headline-md">ISO 14001</span>
+                <span class="font-display-lg text-headline-md">FSC®</span>
+                <span class="font-display-lg text-headline-md">B-CORP</span>
+                <span class="font-display-lg text-headline-md">ECOCERT</span>
+                <span class="font-display-lg text-headline-md">OEKO-TEX</span>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary w-full pt-20 pb-10">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+            <div class="col-span-1 md:col-span-2">
+                <div class="font-display-lg text-headline-lg text-on-primary mb-8">MPK</div>
+                <p class="font-body-md text-on-primary/70 max-w-md mb-8 leading-relaxed">
+                    Pioneering the transition to a circular economy through artisanal craftsmanship and industrial
+                    innovation. Based in India, serving the planet.
+                </p>
+            </div>
+            <div class="flex flex-col gap-4">
+                <h5 class="font-label-caps text-label-caps mb-4">PAGES</h5>
+                <a class="text-on-primary/70 hover:text-on-primary transition-colors" href="#">Mission</a>
+                <a class="text-on-primary/70 hover:text-on-primary transition-colors" href="#">Circular Economy</a>
+                <a class="text-on-primary/70 hover:text-on-primary transition-colors" href="#">Certifications</a>
+                <a class="text-on-primary/70 hover:text-on-primary transition-colors" href="#">Global Exports</a>
+            </div>
+            <div class="flex flex-col gap-4">
+                <h5 class="font-label-caps text-label-caps mb-4">LEGAL</h5>
+                <a class="text-on-primary/70 hover:text-on-primary transition-colors" href="#">Privacy Policy</a>
+                <a class="text-on-primary/70 hover:text-on-primary transition-colors" href="#">Terms of Service</a>
+                <div class="mt-8 flex gap-6">
+                    <span
+                        class="material-symbols-outlined cursor-pointer hover:opacity-70 transition-opacity">public</span>
+                    <span
+                        class="material-symbols-outlined cursor-pointer hover:opacity-70 transition-opacity">nest_eco_leaf</span>
+                    <span
+                        class="material-symbols-outlined cursor-pointer hover:opacity-70 transition-opacity">handshake</span>
+                </div>
+            </div>
+        </div>
+        <div
+            class="mt-20 border-t border-on-primary/10 pt-10 px-margin-desktop max-w-container-max mx-auto text-center md:text-left">
+            <p class="font-body-md text-body-md text-on-primary/50">© 2024 MPK. Crafted for a Sustainable
+                Future.</p>
+        </div>
+    </footer>
+    <script>
+        // Intersection Observer for Reveal Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+
+        // Smooth nav state
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-6');
+                nav.classList.add('bg-surface/80');
+            } else {
+                nav.classList.add('py-6');
+                nav.classList.remove('py-4');
+                nav.classList.remove('bg-surface/80');
+            }
+        });
+
+        // Form float animation enhancements
+        const inputs = document.querySelectorAll('.input-elegant');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.previousElementSibling.classList.add('text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.previousElementSibling.classList.remove('text-primary');
+            });
+        });
+    </script>
+</body>
+
+</html>

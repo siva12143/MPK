@@ -1,0 +1,449 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Playfair+Display:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#4e6953",
+                    "surface-tint": "#43664b",
+                    "surface": "#fcf9f4",
+                    "tertiary-container": "#573713",
+                    "surface-bright": "#fcf9f4",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#eebd8e",
+                    "secondary-container": "#c9e7cc",
+                    "primary-fixed": "#c5ecc9",
+                    "primary-container": "#23452c",
+                    "on-surface-variant": "#424842",
+                    "tertiary-fixed": "#ffdcbd",
+                    "on-primary-fixed": "#00210c",
+                    "outline": "#727971",
+                    "tertiary": "#3e2201",
+                    "on-primary-fixed-variant": "#2c4e34",
+                    "surface-container": "#f0ede9",
+                    "secondary-fixed": "#cceacf",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#61401b",
+                    "surface-container-high": "#ebe8e3",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#334d38",
+                    "primary": "#0b2e18",
+                    "inverse-on-surface": "#f3f0eb",
+                    "surface-dim": "#dcdad5",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#31302d",
+                    "secondary": "#4a654f",
+                    "outline-variant": "#c2c8bf",
+                    "on-tertiary-fixed": "#2c1600",
+                    "surface-container-low": "#f6f3ee",
+                    "on-tertiary-container": "#cea073",
+                    "background": "#fcf9f4",
+                    "inverse-primary": "#a9d0ae",
+                    "on-error": "#ffffff",
+                    "on-surface": "#1c1c19",
+                    "secondary-fixed-dim": "#b0ceb4",
+                    "surface-container-highest": "#e5e2dd",
+                    "on-secondary-fixed": "#062010",
+                    "surface-variant": "#e5e2dd",
+                    "primary-fixed-dim": "#a9d0ae",
+                    "on-background": "#1c1c19",
+                    "on-primary-container": "#8cb292",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "80px",
+                    "margin-mobile": "24px",
+                    "container-max": "1200px",
+                    "stack-unit": "8px",
+                    "gutter": "32px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "label-caps": ["Inter"],
+                    "headline-md": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "38px", "fontWeight": "600"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "600"}],
+                    "display-lg": ["84px", {"lineHeight": "92px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                    "display-lg-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(252, 249, 244, 0.1);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(141, 170, 145, 0.15);
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+
+<style id="mpk-global-overrides">
+:root { --mpk-max: 1200px; }
+.mpk-header{
+  position:fixed;top:0;left:0;width:100%;z-index:9999;
+  background:rgba(252,249,244,.88);backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(11,46,24,.08);
+}
+.mpk-header-inner{
+  max-width:var(--mpk-max);margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
+}
+.mpk-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0b2e18;
+  font-family:"Playfair Display",serif;font-size:28px;font-weight:700;line-height:1}
+.mpk-logo{width:44px;height:44px;object-fit:contain;display:block}
+.mpk-nav{display:flex;align-items:center;justify-content:flex-end;gap:26px}
+.mpk-nav-link{position:relative;text-decoration:none;color:#424842;font:600 12px/1.2 Inter,Arial,sans-serif;
+  letter-spacing:.055em;white-space:nowrap;padding:10px 0;transition:.25s ease}
+.mpk-nav-link:hover,.mpk-nav-link.mpk-active{color:#0b2e18}
+.mpk-nav-link.mpk-active:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:#0b2e18;border-radius:2px}
+.mpk-menu{display:none;background:transparent;border:0;color:#0b2e18;cursor:pointer}
+body{padding-top:72px}
+body > main, body > section, body > header:not(.mpk-header), body > footer {max-width:100%}
+.max-w-container-max{max-width:1200px !important}
+@media (max-width:1024px){
+  .mpk-header-inner{padding:12px 20px}
+  .mpk-menu{display:block}
+  .mpk-nav{display:none;position:absolute;top:100%;left:16px;right:16px;flex-direction:column;align-items:stretch;
+    gap:2px;padding:14px 20px;background:#fcf9f4;border:1px solid rgba(11,46,24,.1);box-shadow:0 18px 45px rgba(0,0,0,.08)}
+  .mpk-nav.mpk-open{display:flex}
+  .mpk-nav-link{padding:13px 4px}
+}
+</style>
+
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-primary">
+
+<header class="mpk-header">
+  <div class="mpk-header-inner">
+    <a class="mpk-brand" href="home.html" aria-label="MPK Home">
+      <img src="logo.png" alt="MPK logo" class="mpk-logo">
+      <span>MPK</span>
+    </a>
+    <nav class="mpk-nav" aria-label="Main navigation">
+      <a class="mpk-nav-link" href="home.html">Home</a><a class="mpk-nav-link" href="about.html">About Us</a><a class="mpk-nav-link mpk-active" href="manufacturing.html">Manufacturing</a><a class="mpk-nav-link" href="sustainability.html">Sustainability</a><a class="mpk-nav-link" href="industory.html">Industries We Serve</a><a class="mpk-nav-link" href="contact.html">Contact</a>
+    </nav>
+    <button class="mpk-menu" type="button" aria-label="Toggle menu" onclick="document.querySelector('.mpk-nav').classList.toggle('mpk-open')">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- Hero Section with Parallax -->
+<section class="relative h-screen flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0 parallax-bg" data-alt="A wide-angle interior shot of a futuristic, ultra-clean manufacturing facility in South India. The space is filled with high-tech automated machinery and soft morning sunlight streaming through high industrial windows. Professional South Indian staff in sleek, dark forest green uniforms are seen in the distance monitoring large digital interfaces. The atmosphere is serene and meticulously organized, emphasizing high-end organic luxury in an industrial setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDFQ-adJ-Y6ozi1NLOJX-qR7ZMJ0qE44YsB3AGvUN-xDDJUi_OREtR-kFgOyUIL14yJCmzRkUmt2_QcoRfMSflwEIHJ3XMbX_CrzsElq-BNRHZX21KcNOqvOx--IVTtFyImU6zvnKtCz6W-lea1YFbHs8rNatMqg6SJJl4p75jyQuxVfosKU9Q2PTScOBXcXAghm-kjIwckzY7u_tWKND-0qPStvAhJwQa6U3PWbS1LCoPr_GfXAt7CcsXa2C2rx-mS1rphEjk5IIA5')">
+<div class="absolute inset-0 bg-primary/20"></div>
+</div>
+<div class="relative z-10 px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="max-w-3xl glass-panel p-12 rounded-xl">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase mb-4 block">Engineered by Nature</span>
+<h1 class="font-display-lg text-display-lg text-primary mb-6 leading-none">The Factory of the Future</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">Where high-end industrial precision meets the raw luxury of organic materials. Discover our carbon-neutral manufacturing process in the heart of South India.</p>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-caps text-label-caps flex items-center gap-2">
+                            Explore Process <span class="material-symbols-outlined">arrow_downward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline Section -->
+<section class="py-40 bg-surface-container-low">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+<div class="max-w-2xl">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">Circular Production Lifecycle</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">A seamless journey from raw agricultural bi-products to luxury-grade reusable solutions. We honor the cycle of growth and renewal in every unit produced.</p>
+</div>
+<div class="hidden md:block">
+<div class="flex gap-2 text-primary">
+<span class="material-symbols-outlined text-4xl">eco</span>
+<span class="material-symbols-outlined text-4xl">factory</span>
+<span class="material-symbols-outlined text-4xl">package_2</span>
+</div>
+</div>
+</div>
+<!-- Animated Timeline UI -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter relative">
+<!-- Progress Line -->
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-[1px] bg-outline-variant -translate-y-1/2 z-0"></div>
+<!-- Step 1 -->
+<div class="relative z-10 group">
+<div class="aspect-square rounded-xl overflow-hidden mb-8 border border-outline-variant/20 shadow-sm transition-transform duration-500 group-hover:-translate-y-4">
+<img class="w-full h-full object-cover" data-alt="Close-up macro photography of raw sustainable fibers being sourced from local South Indian farms. The sunlight highlights the natural texture and earthy tones of the material. Minimalist and editorial style with a shallow depth of field, showcasing the high quality of the raw input." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu2Pf0eh4h3a1jE_K-C_2bCRxhXE-Q4fEOKju_KX3dlRn2v5jaSgwEe7Q2p5SkXR5Lrg806kixqGViKNTuFeiNFk8Xcf071cSl2NkKTXHL6vzAON6kUutN2C1T78qGwtGGn7p-QJFSjQl5aMO7uTxR6z2NdG-mDybaCo3GwUlFBPWnPxecC4s83378Fd8rWfvFtO4fpk7dg_jjVzuGpPYUZKClVVFDILqNHQ3ldW3FKkC6ZtcsLUi3bMud59ejHONnAKe73re07alz">
+</div>
+<div class="bg-surface p-6 rounded-lg shadow-sm border border-outline-variant/10">
+<span class="font-label-caps text-label-caps text-primary-fixed-dim bg-primary-container px-3 py-1 rounded-full mb-4 inline-block">01. Extraction</span>
+<h3 class="font-headline-md text-headline-md mb-2">Sourcing Roots</h3>
+<p class="text-on-surface-variant">Procuring agricultural waste from local farmers, ensuring a fair-trade, regenerative ecosystem.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 group md:mt-20">
+<div class="aspect-square rounded-xl overflow-hidden mb-8 border border-outline-variant/20 shadow-sm transition-transform duration-500 group-hover:-translate-y-4">
+<img class="w-full h-full object-cover" data-alt="High-precision industrial machinery spinning natural fibers into refined composite materials. The machine is made of brushed steel with a minimalist design. Soft lighting creates a clean, luxury laboratory feel. A South Indian technician in a white uniform is visible in the blurred background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVFF94VGwWcHQFHeJdEssAFd-OYmHBW7s5dlqsKa0Lqw1ls6Vii9042zrLzIv95yBdKgYCD8uYZMyKkdRKxwPV8EvqP3E3ifDztXkdopk-3Uq5k6zE2WfP8RKOBiBFOYp5unPLTPJyqU-3Iq1BxO_MHzVQVMUvJWuoFqAQPsfED-Xm0dYnEc3Z_HO613IxTdZFxuigAfSRBGzOky8Kr3XtuR2Hw2w_F_1A-TmLLdXWEbMeOibTKj3NZkj8p7WLBblFrkOkyfU6Fe9a">
+</div>
+<div class="bg-surface p-6 rounded-lg shadow-sm border border-outline-variant/10">
+<span class="font-label-caps text-label-caps text-primary-fixed-dim bg-primary-container px-3 py-1 rounded-full mb-4 inline-block">02. Refining</span>
+<h3 class="font-headline-md text-headline-md mb-2">Molecular Bond</h3>
+<p class="text-on-surface-variant">Advanced bio-polymer infusion transforms raw fibers into high-durability luxury composites.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 group">
+<div class="aspect-square rounded-xl overflow-hidden mb-8 border border-outline-variant/20 shadow-sm transition-transform duration-500 group-hover:-translate-y-4">
+<img class="w-full h-full object-cover" data-alt="A specialized molding press creating an elegant reusable container. The mold is precise and sleek, with steam rising gently in a controlled industrial environment. The color palette is warm ivory and forest green. The focus is on the intricate detail of the mold's edge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuzzGnXh4WTtnzX5SSoc5ByZrumqXpz9VpaMRHZ0fW5QyASgz01JX8bhlXzNq16NJgvRE_Q8hX49nPcHVBrjrsqVeKpGqbxMouCwWSP_tXUvz_OxkMV3mPaqsX5Rqf0NWGhCivkP60QAAMndQZ3UuZkZafpgX3R4gvkC8UTsJ6-qth5DeZK3c9DOw-pDrGKcFI8e8HgbxON5F37OSkFSCYqOS3KV5EnI2ozj25NO4zBww3Gzw7vnnLsKD-utVYIFWDoiv5KdzmSEoH">
+</div>
+<div class="bg-surface p-6 rounded-lg shadow-sm border border-outline-variant/10">
+<span class="font-label-caps text-label-caps text-primary-fixed-dim bg-primary-container px-3 py-1 rounded-full mb-4 inline-block">03. Formation</span>
+<h3 class="font-headline-md text-headline-md mb-2">Precision Casting</h3>
+<p class="text-on-surface-variant">Automated molding systems ensure every unit meets the standard of high-end craftsmanship.</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 group md:mt-20">
+<div class="aspect-square rounded-xl overflow-hidden mb-8 border border-outline-variant/20 shadow-sm transition-transform duration-500 group-hover:-translate-y-4">
+<img class="w-full h-full object-cover" data-alt="The finished product, a luxurious reusable container, being placed into a minimalist sustainable cardboard box. The packaging features gold-foil MPK branding. The setting is clean and high-end, with soft studio lighting. A person's hands are carefully handling the product with white gloves." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDjiWoc03gnhHmTiTTxijvh9OGbFhgTPK4u1RffhnH6PeXuPtCHaLBXXa9B2yGkmNfm5uObhhhMP6sqKI6sxlWLfkSKLBdYMjdTkKJc2m_0Y1jPtIkiBb5oGgZupgPwCEUayGx851ObxfKCrOlBae_Joa97wFy3BWJ30G72avqBD7YOA9BGaEllsLJJ-W-cdvsDOkuj1LRNCqomxRbhg9ckYUjHzepmQnKeaTS7fflDXy99w5WjW6oN0wpZLYzct_PdmbZfPMJ4Y_k">
+</div>
+<div class="bg-surface p-6 rounded-lg shadow-sm border border-outline-variant/10">
+<span class="font-label-caps text-label-caps text-primary-fixed-dim bg-primary-container px-3 py-1 rounded-full mb-4 inline-block">04. Finality</span>
+<h3 class="font-headline-md text-headline-md mb-2">Finished Product</h3>
+<p class="text-on-surface-variant">Final quality check and eco-conscious packaging for global premium distribution.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Precision & Quality Control (Bento Grid) -->
+<section class="py-40 bg-white">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-20">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">The Standard of Perfection</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Every millimeter is scanned, and every batch is tested. Our QC laboratory combines traditional craftsmanship with AI-driven inspection.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter h-[800px]">
+<div class="md:col-span-8 relative rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A South Indian female quality control engineer in a sophisticated lab coat and safety goggles examining a product under a high-powered digital microscope. The lab is ultra-modern with glass partitions and forest green accents. She has a focused and professional expression. High-end lighting creates sharp highlights and soft shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFCSj3O2F28musbDkJlv_vpwAdrPZ65deX72EtC7QtQnADbcmzxD1SwUPuz6T0KWCz5PSWZ0p4jZnoePXy3NgHrapv596-te5B_WP1WUKfMXHcvYes6GcTii43r0iFg_z0KVzJkfj73do_fN3BkFWUyylztNMZj3yAgevtyAiMiv76TjAEJdFxqGln9y_ZUqYvaLgbsiDN96B-6JJwgLN_xsOxhYugIs5PJBXg6AIfUTDiO8yYE4Ys7YaPM9Hvci0-duPwVTAIEdZQ">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex flex-col justify-end p-12">
+<h3 class="font-headline-md text-headline-md text-on-primary mb-2">Human-Led Oversight</h3>
+<p class="text-on-primary/80 max-w-md">Our experts bring decades of material science knowledge to ensure uncompromising luxury quality.</p>
+</div>
+</div>
+<div class="md:col-span-4 grid grid-rows-2 gap-gutter">
+<div class="relative rounded-xl overflow-hidden glass-panel group">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A close-up of a high-tech laser measuring the exact dimensions of a bio-reusable plate. The laser beam is a thin red line across the organic surface. The contrast between the high-tech red light and the soft beige material is striking and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc0a7e49WIBB7U7FGAIeB6EFrFJGCOQAGmwwNO_5aqoSgKuXzrFkBC--3P0YhmWKHXjjFdZCl2oUSn_9r54I1ZGRr0lmHICfwRI_o_HCD7F3snduvbtigOa_JpCu9CNM2mN_iDkA0b9MOtp4t1I-D_LnwOpj-buBwSVXzheLs44MhVuLu2V9HMpnz-pFoLhPBcObQj_ycntHYeV6mnfhIt87k5JzA0MbQbqpXnsTLcZke53amXJwzMZK0MVUTSaP36qGLRQIYriyhU">
+<div class="absolute top-6 left-6">
+<span class="bg-primary text-on-primary px-4 py-1 rounded-full text-xs font-label-caps">Laser Precision</span>
+</div>
+</div>
+<div class="relative rounded-xl overflow-hidden bg-primary p-8 flex flex-col justify-center">
+<div class="text-on-primary mb-6">
+<span class="material-symbols-outlined text-6xl">verified</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-primary mb-2">99.9% Success Rate</h4>
+<p class="text-on-primary/70">Our automated rejection system ensures only flawless items leave the factory floor.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Production Stats -->
+<section class="py-32 bg-primary relative overflow-hidden">
+
+<div class="relative z-10 px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter text-center">
+<div class="flex flex-col items-center">
+<span class="font-display-lg text-headline-lg text-on-primary mb-2">12M+</span>
+<p class="font-label-caps text-label-caps text-on-primary/60">Annual Capacity</p>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-display-lg text-headline-lg text-on-primary mb-2">0.0g</span>
+<p class="font-label-caps text-label-caps text-on-primary/60">Net Carbon Footprint</p>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-display-lg text-headline-lg text-on-primary mb-2">450+</span>
+<p class="font-label-caps text-label-caps text-on-primary/60">Skilled Artisans</p>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-display-lg text-headline-lg text-on-primary mb-2">24/7</span>
+<p class="font-label-caps text-label-caps text-on-primary/60">Automated Monitoring</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Packaging & Export -->
+<section class="py-40 bg-surface">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col lg:flex-row gap-20 items-center">
+<div class="lg:w-1/2">
+<div class="grid grid-cols-2 gap-4">
+<div class="rounded-xl overflow-hidden aspect-[4/5]">
+<img class="w-full h-full object-cover" data-alt="Eco-luxe packaging design. A stack of minimalist boxes made from recycled pulp with elegant forest green and gold typography. The packaging looks premium and tactile, suitable for a high-end department store. Soft side-lighting emphasizes the texture of the cardboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSexSj6rZEhqMq8WrQ50cO99ksC7E-jFgWcw0NFMIntAP3cc09QupbNqi5iHJX-7kLmjlgrT1FE7Zc5zYOyUWRKQPajsUM9c_dqusNO8cqFi-pMUv8TaFSkzOGNiTYljn0JuvUCbRGUgw42Wy2LXBOHHngYuyClK6TNSh1_qVHfF6_-q8gmENP1w_GqjlkNxBv8rdK4rcsTxGgr44yxDfzD-C-Q_l0ZzAA_jO1ITjOz7Y-92cs5-FNNLoNQH13rgBlKiIfo_HYfJT8">
+</div>
+<div class="rounded-xl overflow-hidden aspect-[4/5] mt-12">
+<img class="w-full h-full object-cover" data-alt="A global shipping container being loaded in a modern Indian port. The container is customized with the MPK logo. The sky is a deep twilight blue, and the port lights are glowing warmly. The scene conveys a sense of global reach and logistical excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZHSPSLNGHerUfzCJE3oZ2f2jVSZAAx96sIAFxH1yRoQTcOB4IlaT3BHzfoNjlSlu1Jo4g1iGAvDBW1R8PLGSq324Nnko-NuDCLsmnRzdpi0ig54MdmE0PixICvjJIDrGIgN5THAl-neowPCWaJoB-plc3CP8ry2UL59AsViUunXy_YR1uFSorKUzDBGJBPGk5kryexlw0WrKuMwTc_YcgIF8YLcIlfRWewqS87zMLkNlsA5-0-9gf8RnjXVnHJpvXCs-prC7PF6af">
+</div>
+</div>
+</div>
+<div class="lg:w-1/2">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase mb-4 block">Global Footprint</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">Ready for the World</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">From our base in Southern India, we ship to over 40 countries. Our logistics network is optimized for the lowest possible transport emissions, utilizing sea-freight and electric last-mile delivery where possible.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4 p-6 glass-panel rounded-lg">
+<span class="material-symbols-outlined text-primary text-3xl">public</span>
+<div>
+<h4 class="font-bold">42 Export Destinations</h4>
+<p class="text-sm text-on-surface-variant">Including North America, Europe, and UAE.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-6 glass-panel rounded-lg">
+<span class="material-symbols-outlined text-primary text-3xl">verified_user</span>
+<div>
+<h4 class="font-bold">International Compliance</h4>
+<p class="text-sm text-on-surface-variant">ISO 9001, FDA, and CE Certified facility.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Global Map Concept -->
+<div class="mt-32 h-[500px] rounded-xl overflow-hidden bg-surface-container relative group">
+<div class="absolute inset-0 bg-primary/5"></div>
+<!-- This would be a high-end map visualization -->
+<div class="w-full h-full flex items-center justify-center p-8">
+<img class="w-full h-full object-contain" data-alt="A stylized, minimalist 3D map of the world rendered in a neutral ivory palette with forest green glowing dots representing MPK' manufacturing hubs and export partners. The focus is on India as the primary hub, with faint glowing lines connecting to major cities globally. The aesthetic is clean, corporate-luxury, and professional." data-location="India" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD29S0HIGxDUV-Rxyd_KBQU2czcz8T0teS5VIxzcZrllqz8Hfmbe897PycNrIgLklEYg389KI09K-Ku9X9KK1zoOYSU3zEx6ig5Pqhx88E1UneqDcL8fWUlcpAWT7Qg4uM2oInzV0u0W5VZ80uZUQ5IFB-5avVevLynXNdct0lafM8553fpKFRvMn0bmBoeC0KAE_Q5i1-2ucM1sA3b7ZzQGzIPzUCSQSD5JjBc-lDg2V4ObldtmbmU1Ot98N4UzWdjBZ8fl6p97AgX">
+<div class="absolute bottom-12 right-12 glass-panel p-6 rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 bg-primary rounded-full animate-pulse"></div>
+<span class="font-label-caps text-label-caps">Main Hub: Coimbatore, India</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-40">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="bg-primary-container rounded-xl p-16 text-center text-on-primary overflow-hidden relative">
+
+<div class="relative z-10">
+<h2 class="font-headline-lg text-headline-lg mb-8">Partner with the Pioneers</h2>
+<p class="font-body-lg text-body-lg text-on-primary/80 max-w-2xl mx-auto mb-10">Are you a global distributor or enterprise looking for high-capacity sustainable manufacturing? Let's build the future together.</p>
+<div class="flex flex-col md:flex-row gap-6 justify-center">
+<button class="bg-surface text-primary px-12 py-5 rounded-full font-label-caps text-label-caps hover:bg-secondary-container transition-all">Request Factory Tour</button>
+<button class="border border-surface text-surface px-12 py-5 rounded-full font-label-caps text-label-caps hover:bg-surface/10 transition-all">Download Capacity Deck</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full pt-20 pb-10 bg-primary dark:bg-primary text-on-primary">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-2">
+<div class="font-display-lg text-headline-lg text-on-primary mb-8">MPK</div>
+<p class="text-on-primary/70 max-w-xs mb-8">Leading the shift from disposable culture to a permanent, circular future through advanced material science and South Indian heritage.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-on-primary/20 flex items-center justify-center hover:bg-on-primary/10 transition-colors" href="#"><span class="material-symbols-outlined text-sm">public</span></a>
+<a class="w-10 h-10 rounded-full border border-on-primary/20 flex items-center justify-center hover:bg-on-primary/10 transition-colors" href="#"><span class="material-symbols-outlined text-sm">mail</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-primary mb-6">Explore</h4>
+<ul class="space-y-4">
+<li><a class="text-on-primary/70 hover:text-on-primary transition-colors" href="#">Mission</a></li>
+<li><a class="text-on-primary/70 hover:text-on-primary transition-colors" href="#">Circular Economy</a></li>
+<li><a class="text-on-primary/70 hover:text-on-primary transition-colors" href="#">Certifications</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-primary mb-6">Legal</h4>
+<ul class="space-y-4">
+<li><a class="text-on-primary/70 hover:text-on-primary transition-colors" href="#">Global Exports</a></li>
+<li><a class="text-on-primary/70 hover:text-on-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-primary/70 hover:text-on-primary transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="mt-20 border-t border-on-primary/10 pt-10 px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-sm text-on-primary/50">© 2024 MPK. Crafted for a Sustainable Future.</p>
+<div class="flex gap-8">
+<span class="material-symbols-outlined text-on-primary/30">eco</span>
+<span class="material-symbols-outlined text-on-primary/30">recycling</span>
+<span class="material-symbols-outlined text-on-primary/30">water_drop</span>
+</div>
+</div>
+</footer>
+<script>
+        // Simple parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const parallax = document.querySelector('.parallax-bg');
+            let offset = window.pageYOffset;
+            if (parallax) {
+                parallax.style.backgroundPositionY = offset * 0.7 + "px";
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body></html>
